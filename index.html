@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Building Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-building"></i>
+            <span>SmartBuild</span>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="#issues" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i> Issues
+            </a>
+            <a href="#maintenance" class="nav-link">
+                <i class="fa-solid fa-screwdriver-wrench"></i> Maintenance
+            </a>
+            <a href="#buildings" class="nav-link">
+                <i class="fa-solid fa-city"></i> Buildings
+            </a>
+            <a href="#reports" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings" class="nav-link">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+            <div class="profile">
+                <div class="avatar">GV</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your building overview.</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+                <div class="header-user">
+                    <div class="avatar">GV</div>
+                    <div>
+                        <strong>Gowtham V</strong>
+                        <small>Admin</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="dashboard-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Monitor your building activities</p>
+                </div>
+                <button class="primary-btn" id="openModal">
+                    <i class="fa-solid fa-plus"></i> Report Issue
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <p>Total Buildings</p>
+                    <h2>12</h2>
+                    <small>Across all locations</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <p>Total Issues</p>
+                    <h2 id="totalIssues">48</h2>
+                    <small>Reported issues</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <p>Pending Issues</p>
+                    <h2 id="pendingIssues">18</h2>
+                    <small>Need attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <p>Resolved Issues</p>
+                    <h2 id="resolvedIssues">30</h2>
+                    <small>Successfully completed</small>
+                </div>
+
+            </div>
+
+            <!-- Building status -->
+            <div class="content-grid">
+
+                <div class="panel building-panel" id="buildings">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Building Status</h3>
+                            <p>Current maintenance overview</p>
+                        </div>
+                        <span class="live-badge">● Live Status</span>
+                    </div>
+
+                    <div class="building-item">
+                        <div class="building-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div class="building-info">
+                            <strong>Building A</strong>
+                            <small>Residential Block</small>
+                        </div>
+                        <span class="status operational">Operational</span>
+                    </div>
+
+                    <div class="building-item">
+                        <div class="building-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div class="building-info">
+                            <strong>Building B</strong>
+                            <small>Commercial Block</small>
+                        </div>
+                        <span class="status maintenance">Maintenance</span>
+                    </div>
+
+                    <div class="building-item">
+                        <div class="building-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div class="building-info">
+                            <strong>Building C</strong>
+                            <small>Office Block</small>
+                        </div>
+                        <span class="status operational">Operational</span>
+                    </div>
+
+                    <div class="building-item">
+                        <div class="building-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div class="building-info">
+                            <strong>Building D</strong>
+                            <small>Residential Block</small>
+                        </div>
+                        <span class="status operational">Operational</span>
+                    </div>
+                </div>
+
+                <!-- Quick actions -->
+                <div class="panel quick-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Frequently used operations</p>
+                        </div>
+                    </div>
+
+                    <button class="action-btn" id="quickReport">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>Report New Issue</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button class="action-btn" onclick="filterStatus('Pending')">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>View Pending Issues</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button class="action-btn" onclick="filterStatus('Resolved')">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>View Resolved Issues</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Issues Table -->
+            <div class="panel issues-panel" id="issues">
+                <div class="panel-header issues-header">
+                    <div>
+                        <h3>Recent Issues</h3>
+                        <p>Track and manage reported complaints</p>
+                    </div>
+
+                    <div class="table-controls">
+                        <input type="text" id="searchInput"
+                            placeholder="Search issues...">
+
+                        <select id="statusFilter">
+                            <option value="All">All Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Issue ID</th>
+                                <th>Issue</th>
+                                <th>Building</th>
+                                <th>Reported By</th>
+                                <th>Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="issueTable">
+                            <tr>
+                                <td>#SB001</td>
+                                <td>Water Leakage</td>
+                                <td>Building A</td>
+                                <td>Arun Kumar</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="priority high">High</span></td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#SB002</td>
+                                <td>Lift Not Working</td>
+                                <td>Building B</td>
+                                <td>Rahul</td>
+                                <td>07 Dec 2026</td>
+                                <td><span class="priority high">High</span></td>
+                                <td><span class="status progress">In Progress</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#SB003</td>
+                                <td>Light Repair</td>
+                                <td>Building C</td>
+                                <td>Priya</td>
+                                <td>06 Dec 2026</td>
+                                <td><span class="priority low">Low</span></td>
+                                <td><span class="status resolved">Resolved</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#SB004</td>
+                                <td>AC Not Working</td>
+                                <td>Building D</td>
+                                <td>Karthik</td>
+                                <td>05 Dec 2026</td>
+                                <td><span class="priority medium">Medium</span></td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="table-footer" id="tableCount">
+                    Showing 4 issues
+                </p>
+            </div>
+
+            <footer>
+                © 2026 SmartBuild Management System. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- Report Issue Modal -->
+<div class="modal" id="issueModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h3>Report New Issue</h3>
+                <p>Enter the complaint details below.</p>
+            </div>
+            <button id="closeModal" class="close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="issueForm">
+            <label>Issue Title</label>
+            <input type="text" id="issueTitle"
+                placeholder="Example: Water Leakage" required>
+
+            <label>Building</label>
+            <select id="buildingSelect" required>
+                <option value="">Select Building</option>
+                <option>Building A</option>
+                <option>Building B</option>
+                <option>Building C</option>
+                <option>Building D</option>
+            </select>
+
+            <label>Reported By</label>
+            <input type="text" id="reportedBy"
+                placeholder="Enter your name" required>
+
+            <label>Priority</label>
+            <select id="prioritySelect">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button type="submit" class="primary-btn submit-btn">
+                Submit Issue
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
